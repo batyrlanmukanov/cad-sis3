@@ -1,0 +1,85 @@
+name: Practice 7 CI and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: practice7-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test tools
+        run: python -m pip install boto3==1.35.76 cfn-lint
+      - name: Unit tests without AWS credentials
+        run: python -m unittest discover -s tests -v
+      - name: Validate CloudFormation
+        run: cfn-lint template.json ecr.yaml
+      - name: Check deployment script
+        run: bash -n deploy.sh
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_DEFAULT_REGION: eu-north-1
+      CFN_ROLE_ARN: arn:aws:iam::063420790260:role/cad-practice7-cloudformation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install boto3==1.35.76
+      - name: Get temporary AWS credentials through OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::063420790260:role/cad-practice7-github
+          aws-region: eu-north-1
+          allowed-account-ids: '063420790260'
+          role-duration-seconds: 3600
+      - name: Build image and deploy
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          bash deploy.sh cad-sis3-main dev 2>&1 | tee evidence/deploy.txt
+      - name: Verify orders and duplicate handling
+        run: |
+          set -euo pipefail
+          python3 -u verify.py cad-sis3-main 2>&1 | tee evidence/verify.txt
+      - name: Record deployed image and task revision
+        run: |
+          set -euo pipefail
+          python3 ci_evidence.py | tee evidence/task.json
+          {
+            echo '### Practice 7 deployment'
+            echo "Commit: $GITHUB_SHA"
+            echo '```json'
+            cat evidence/task.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: practice7-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: ignore
