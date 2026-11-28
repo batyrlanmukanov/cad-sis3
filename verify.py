@@ -76,13 +76,27 @@ def main():
         for page in logs.get_paginator("filter_log_events").paginate(
             logGroupName=outputs["ConsumerLogGroup"],
             startTime=start_ms,
-            filterPattern=f'"DUPLICATE {order_id}"',
+            filterPattern='"DUPLICATE"',
         ):
             for event in page["events"]:
-                words = event["message"].split()
-                if len(words) == 3 and words[:2] == ["DUPLICATE", order_id]:
-                    if words[2] != original["firstMessageId"]:
-                        return event["message"].strip()
+                message = event["message"].strip()
+
+                try:
+                    data = json.loads(message)
+                except json.JSONDecodeError:
+                    words = message.split()
+                    if len(words) == 3 and words[:2] == ["DUPLICATE", order_id]:
+                        if words[2] != original["firstMessageId"]:
+                            return message
+                    continue
+
+                if (
+                    data.get("event") == "DUPLICATE"
+                    and data.get("orderId") == order_id
+                    and data.get("messageId")
+                    and data["messageId"] != original["firstMessageId"]
+                ):
+                    return message
         return None
 
     duplicate = wait_for("no duplicate log with a different SQS message ID", duplicate_log, 180)

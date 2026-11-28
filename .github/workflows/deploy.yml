@@ -1,4 +1,4 @@
-name: Practice 7 CI and deploy
+name: CAD Practice 8 and SIS 4 CI/CD
 
 on:
   push:
@@ -70,7 +70,7 @@ jobs:
           set -euo pipefail
           python3 ci_evidence.py | tee evidence/task.json
           {
-            echo '### Practice 7 deployment'
+            echo '### Practice 8 and SIS 4 deployment'
             echo "Commit: $GITHUB_SHA"
             echo '```json'
             cat evidence/task.json
@@ -80,6 +80,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: practice7-${{ github.sha }}
+          name: practice8-sis4-${{ github.sha }}
           path: evidence/
           if-no-files-found: ignore

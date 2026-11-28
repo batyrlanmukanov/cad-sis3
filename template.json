@@ -36,6 +36,18 @@
             "Value": {
               "Ref": "Environment"
             }
+          },
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
           }
         ]
       }
@@ -70,7 +82,27 @@
             }
           ]
         },
-        "MapPublicIpOnLaunch": false
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "PublicB": {
@@ -88,7 +120,27 @@
             }
           ]
         },
-        "MapPublicIpOnLaunch": false
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "PrivateA": {
@@ -106,7 +158,27 @@
             }
           ]
         },
-        "MapPublicIpOnLaunch": false
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "PrivateB": {
@@ -124,7 +196,27 @@
             }
           ]
         },
-        "MapPublicIpOnLaunch": false
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "PublicRoutes": {
@@ -251,6 +343,26 @@
             "ToPort": 80,
             "CidrIp": "0.0.0.0/0"
           }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
         ]
       }
     },
@@ -269,6 +381,26 @@
             "SourceSecurityGroupId": {
               "Ref": "AlbSg"
             }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
           }
         ]
       }
@@ -290,6 +422,26 @@
           {
             "Ref": "AlbSg"
           }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
         ]
       },
       "DependsOn": [
@@ -307,7 +459,27 @@
         "Port": 8080,
         "Protocol": "HTTP",
         "TargetType": "ip",
-        "HealthCheckPath": "/health"
+        "HealthCheckPath": "/health",
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "Listener": {
@@ -343,6 +515,26 @@
             "AttributeName": "orderId",
             "KeyType": "HASH"
           }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
         ]
       }
     },
@@ -350,7 +542,27 @@
       "Type": "AWS::SQS::Queue",
       "Properties": {
         "MessageRetentionPeriod": 1209600,
-        "SqsManagedSseEnabled": true
+        "SqsManagedSseEnabled": true,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "Queue": {
@@ -367,12 +579,54 @@
             ]
           },
           "maxReceiveCount": 5
-        }
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "Topic": {
       "Type": "AWS::SNS::Topic",
-      "Properties": {}
+      "Properties": {
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ],
+        "TracingConfig": "Active"
+      }
     },
     "QueuePolicy": {
       "Type": "AWS::SQS::QueuePolicy",
@@ -429,13 +683,53 @@
     "WebLogs": {
       "Type": "AWS::Logs::LogGroup",
       "Properties": {
-        "RetentionInDays": 7
+        "RetentionInDays": 7,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "ConsumerLogs": {
       "Type": "AWS::Logs::LogGroup",
       "Properties": {
-        "RetentionInDays": 7
+        "RetentionInDays": 7,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "ExecutionRole": {
@@ -531,6 +825,17 @@
                       "Arn"
                     ]
                   }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "xray:PutTraceSegments",
+                    "xray:PutTelemetryRecords",
+                    "xray:GetSamplingRules",
+                    "xray:GetSamplingTargets",
+                    "xray:GetSamplingStatisticSummaries"
+                  ],
+                  "Resource": "*"
                 }
               ]
             }
@@ -595,6 +900,17 @@
                       "Arn"
                     ]
                   }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "xray:PutTraceSegments",
+                    "xray:PutTelemetryRecords",
+                    "xray:GetSamplingRules",
+                    "xray:GetSamplingTargets",
+                    "xray:GetSamplingStatisticSummaries"
+                  ],
+                  "Resource": "*"
                 }
               ]
             }
@@ -614,7 +930,7 @@
           ]
         },
         "Code": {
-          "ZipFile": "import json\nimport os\nimport re\nimport boto3\n\ndb = boto3.resource('dynamodb').Table(os.environ['ORDERS_TABLE'])\n\ndef handler(event, context):\n    failures = []\n    for record in event['Records']:\n        message_id = record['messageId']\n        try:\n            order = json.loads(record['body'])\n            order_id = order['orderId']\n            if order['type'] != 'OrderCreated' or not isinstance(order_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', order_id):\n                raise ValueError('Invalid order')\n            db.put_item(\n                Item={'orderId': order_id, 'status': 'CREATED', 'firstMessageId': message_id},\n                ConditionExpression='attribute_not_exists(orderId)',\n            )\n            print('PROCESSED', order_id, message_id)\n        except db.meta.client.exceptions.ConditionalCheckFailedException:\n            print('DUPLICATE', order_id, message_id)\n        except Exception as error:\n            print('FAILED', message_id, type(error).__name__)\n            failures.append({'itemIdentifier': message_id})\n    return {'batchItemFailures': failures}\n"
+          "ZipFile": "import json\nimport os\nimport re\nimport boto3\n\ndb = boto3.resource('dynamodb').Table(os.environ['ORDERS_TABLE'])\n\ndef handler(event, context):\n    failures = []\n    for record in event['Records']:\n        message_id = record['messageId']\n        correlation_id = message_id\n        try:\n            order = json.loads(record['body'])\n            correlation_id = order.get('correlationId', message_id)\n            order_id = order['orderId']\n            if order['type'] != 'OrderCreated' or not isinstance(order_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', order_id):\n                raise ValueError('Invalid order')\n            db.put_item(\n                Item={'orderId': order_id, 'status': 'CREATED', 'firstMessageId': message_id},\n                ConditionExpression='attribute_not_exists(orderId)',\n            )\n            print(json.dumps({\n                'level': 'INFO',\n                'event': 'PROCESSED',\n                'orderId': order_id,\n                'messageId': message_id,\n                'correlationId': correlation_id,\n                'service': 'orders-consumer'\n            }))\n        except db.meta.client.exceptions.ConditionalCheckFailedException:\n            print(json.dumps({\n                'level': 'INFO',\n                'event': 'DUPLICATE',\n                'orderId': order_id,\n                'messageId': message_id,\n                'correlationId': correlation_id,\n                'service': 'orders-consumer'\n            }))\n        except Exception as error:\n            print(json.dumps({\n                'level': 'ERROR',\n                'event': 'FAILED',\n                'messageId': message_id,\n                'correlationId': correlation_id,\n                'errorType': type(error).__name__,\n                'service': 'orders-consumer'\n            }))\n            failures.append({'itemIdentifier': message_id})\n    return {'batchItemFailures': failures}\n"
         },
         "Timeout": 10,
         "Environment": {
@@ -628,7 +944,30 @@
           "LogGroup": {
             "Ref": "ConsumerLogs"
           }
-        }
+        },
+        "TracingConfig": {
+          "Mode": "Active"
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
       }
     },
     "QueueTrigger": {
@@ -655,7 +994,28 @@
     },
     "Cluster": {
       "Type": "AWS::ECS::Cluster",
-      "Properties": {}
+      "Properties": {
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
+      }
     },
     "TaskDefinition": {
       "Type": "AWS::ECS::TaskDefinition",
@@ -706,6 +1066,16 @@
                 "Value": {
                   "Ref": "Topic"
                 }
+              },
+              {
+                "Name": "STAGE",
+                "Value": {
+                  "Ref": "Environment"
+                }
+              },
+              {
+                "Name": "AWS_XRAY_DAEMON_ADDRESS",
+                "Value": "127.0.0.1:2000"
               }
             ],
             "LogConfiguration": {
@@ -720,6 +1090,51 @@
                 "awslogs-stream-prefix": "api"
               }
             }
+          },
+          {
+            "Name": "xray-daemon",
+            "Image": "public.ecr.aws/xray/aws-xray-daemon:3.3.12",
+            "Essential": false,
+            "Cpu": 32,
+            "MemoryReservation": 128,
+            "PortMappings": [
+              {
+                "ContainerPort": 2000,
+                "Protocol": "udp"
+              }
+            ],
+            "LogConfiguration": {
+              "LogDriver": "awslogs",
+              "Options": {
+                "awslogs-group": {
+                  "Ref": "WebLogs"
+                },
+                "awslogs-region": {
+                  "Ref": "AWS::Region"
+                },
+                "awslogs-stream-prefix": "xray"
+              }
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
           }
         ]
       }
@@ -770,7 +1185,29 @@
               }
             ]
           }
-        }
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ],
+        "EnableECSManagedTags": true,
+        "PropagateTags": "SERVICE"
       },
       "DependsOn": [
         "Listener",
@@ -778,6 +1215,136 @@
         "PrivateAAssociation",
         "PrivateBAssociation"
       ]
+    },
+    "AlarmTopic": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "DisplayName": "CAD Orders Alerts",
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
+      }
+    },
+    "DlqAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": {
+          "Fn::Sub": "${AWS::StackName}-dlq-alarm"
+        },
+        "AlarmDescription": "Failed orders detected in DLQ",
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Dimensions": [
+          {
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "Dlq",
+                "QueueName"
+              ]
+            }
+          }
+        ],
+        "Statistic": "Maximum",
+        "Period": 60,
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "Threshold": 0,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "AlarmTopic"
+          }
+        ],
+        "OKActions": [
+          {
+            "Ref": "AlarmTopic"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "CAD"
+          },
+          {
+            "Key": "Environment",
+            "Value": {
+              "Ref": "Environment"
+            }
+          },
+          {
+            "Key": "Owner",
+            "Value": "Batyrlan"
+          },
+          {
+            "Key": "Assignment",
+            "Value": "Practice8-SIS4"
+          }
+        ]
+      }
+    },
+    "LatencyQuery": {
+      "Type": "AWS::Logs::QueryDefinition",
+      "Properties": {
+        "Name": "CAD/Orders/Latency",
+        "LogGroupNames": [
+          {
+            "Ref": "WebLogs"
+          }
+        ],
+        "QueryString": "fields @timestamp, Route, Latency, status, correlationId\n| filter ispresent(Latency)\n| stats count(*) as requests,\n        pct(Latency, 50) as p50,\n        pct(Latency, 95) as p95,\n        pct(Latency, 99) as p99\n  by Route\n| sort p95 desc"
+      }
+    },
+    "OrdersDashboard": {
+      "Type": "AWS::CloudWatch::Dashboard",
+      "Properties": {
+        "DashboardName": {
+          "Fn::Sub": "${AWS::StackName}-observability"
+        },
+        "DashboardBody": {
+          "Fn::Sub": [
+            "{\"widgets\": [{\"type\": \"metric\", \"x\": 0, \"y\": 0, \"width\": 12, \"height\": 6, \"properties\": {\"title\": \"Traffic - HTTP Requests\", \"region\": \"${AWS::Region}\", \"view\": \"timeSeries\", \"period\": 60, \"stat\": \"Sum\", \"metrics\": [[\"AWS/ApplicationELB\", \"RequestCount\", \"LoadBalancer\", \"${Alb.LoadBalancerFullName}\"]]}}, {\"type\": \"metric\", \"x\": 12, \"y\": 0, \"width\": 12, \"height\": 6, \"properties\": {\"title\": \"Errors - HTTP 5xx\", \"region\": \"${AWS::Region}\", \"view\": \"timeSeries\", \"period\": 60, \"stat\": \"Sum\", \"metrics\": [[\"AWS/ApplicationELB\", \"HTTPCode_ELB_5XX_Count\", \"LoadBalancer\", \"${Alb.LoadBalancerFullName}\"], [\"AWS/ApplicationELB\", \"HTTPCode_Target_5XX_Count\", \"LoadBalancer\", \"${Alb.LoadBalancerFullName}\"]]}}, {\"type\": \"metric\", \"x\": 0, \"y\": 6, \"width\": 12, \"height\": 6, \"properties\": {\"title\": \"Latency - p50 / p95 / p99\", \"region\": \"${AWS::Region}\", \"view\": \"timeSeries\", \"period\": 60, \"stat\": \"Sum\", \"metrics\": [[\"AWS/ApplicationELB\", \"TargetResponseTime\", \"LoadBalancer\", \"${Alb.LoadBalancerFullName}\", {\"stat\": \"p50\"}], [\".\", \".\", \".\", \".\", {\"stat\": \"p95\"}], [\".\", \".\", \".\", \".\", {\"stat\": \"p99\"}]]}}, {\"type\": \"metric\", \"x\": 12, \"y\": 6, \"width\": 12, \"height\": 6, \"properties\": {\"title\": \"Saturation - ECS CPU and Memory\", \"region\": \"${AWS::Region}\", \"view\": \"timeSeries\", \"period\": 60, \"stat\": \"Average\", \"metrics\": [[\"AWS/ECS\", \"CPUUtilization\", \"ClusterName\", \"${Cluster}\", \"ServiceName\", \"${Service.Name}\"], [\"AWS/ECS\", \"MemoryUtilization\", \"ClusterName\", \"${Cluster}\", \"ServiceName\", \"${Service.Name}\"]]}}, {\"type\": \"metric\", \"x\": 0, \"y\": 12, \"width\": 12, \"height\": 6, \"properties\": {\"title\": \"Queue and DLQ Backlog\", \"region\": \"${AWS::Region}\", \"view\": \"timeSeries\", \"period\": 60, \"stat\": \"Maximum\", \"metrics\": [[\"AWS/SQS\", \"ApproximateNumberOfMessagesVisible\", \"QueueName\", \"${Queue.QueueName}\"], [\"AWS/SQS\", \"ApproximateNumberOfMessagesVisible\", \"QueueName\", \"${Dlq.QueueName}\"]]}}, {\"type\": \"metric\", \"x\": 12, \"y\": 12, \"width\": 12, \"height\": 6, \"properties\": {\"title\": \"Custom Metric - OrdersPlaced\", \"region\": \"${AWS::Region}\", \"view\": \"timeSeries\", \"period\": 60, \"stat\": \"Sum\", \"metrics\": [[\"CAD/Orders\", \"OrdersPlaced\", \"Stage\", \"${StageValue}\", \"Route\", \"/orders\"]]}}, {\"type\": \"alarm\", \"x\": 0, \"y\": 18, \"width\": 24, \"height\": 3, \"properties\": {\"title\": \"Orders DLQ Alarm Status\", \"alarms\": [\"${DlqAlarm.Arn}\"]}}]}",
+            {
+              "StageValue": {
+                "Ref": "Environment"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "CorrelationQuery": {
+      "Type": "AWS::Logs::QueryDefinition",
+      "Properties": {
+        "Name": "CAD/Orders/Correlation",
+        "LogGroupNames": [
+          {
+            "Ref": "WebLogs"
+          },
+          {
+            "Ref": "ConsumerLogs"
+          }
+        ],
+        "QueryString": "fields @timestamp, service, correlationId, orderId, event, status\n| filter ispresent(correlationId)\n| sort @timestamp desc\n| limit 100"
+      }
     }
   },
   "Outputs": {
@@ -809,6 +1376,21 @@
     "TaskDefinitionArn": {
       "Value": {
         "Ref": "TaskDefinition"
+      }
+    },
+    "AlarmTopicArn": {
+      "Value": {
+        "Ref": "AlarmTopic"
+      }
+    },
+    "AlarmName": {
+      "Value": {
+        "Ref": "DlqAlarm"
+      }
+    },
+    "WebLogGroup": {
+      "Value": {
+        "Ref": "WebLogs"
       }
     }
   }
