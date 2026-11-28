@@ -1,0 +1,11 @@
+{
+    "id": "2fb1c758-a35b-434e-b50a-7d425c9bafd0",
+    "name": "CAD-SIS4-Stockholm",
+    "createdAt": "2026-11-28T14:55:02.242000+00:00",
+    "expiresAt": "2027-12-28T14:55:02.242000+00:00",
+    "rateType": "BEFORE_DISCOUNTS",
+    "rateTimestamp": "2026-11-28T14:55:02.248000+00:00",
+    "status": "VALID",
+    "totalCost": 92.29390337499999,
+    "costCurrency": "USD"
+}

@@ -1,4 +1,4 @@
-# CAD SIS 3 — Orders service
+# CAD SIS 4 — Orders Service
 
 The HTTP API runs on two ECS Fargate tasks behind a public ALB. The tasks are in private subnets across two availability zones and use one NAT gateway for outbound traffic. The ECS execution role pulls images from ECR and writes container logs. The separate task role publishes to SNS and reads orders from DynamoDB.
 
@@ -44,3 +44,33 @@ for stack in cad-sis3-copy cad-sis3-main; do
     aws cloudformation wait stack-delete-complete --stack-name "$stack-ecr" || break
 done
 ```
+
+## SIS 4 — CI/CD and Observability
+
+- GitHub Actions CI/CD with AWS OIDC authentication.
+- Automated testing, deployment and verification.
+- Structured JSON logs and custom CloudWatch metrics.
+- CloudWatch dashboard, alarms and Logs Insights queries.
+- AWS X-Ray distributed tracing.
+- Resource tagging and infrastructure cleanup.
+
+## AWS Pricing Estimate
+
+- Region: Europe (Stockholm), eu-north-1.
+- Estimated monthly cost: $92.29 USD.
+- 11 AWS services and 23 pricing items.
+- Two ECS Fargate tasks running 730 hours per month.
+- Each task: 0.25 vCPU and 0.5 GB RAM.
+- Assumed workload: 100,000 orders per month.
+- One NAT Gateway and one Application Load Balancer.
+- Three public IPv4 addresses.
+- Estimate generated using AWS Pricing Calculator API.
+
+The estimate is based on assumed usage, not actual charges.
+Separate dashboard charges and additional data transfer
+are not included.
+
+Pricing evidence:
+- [Estimate summary](docs/pricing-estimate.json)
+- [Detailed usage](docs/pricing-usage.json)
+

@@ -1,0 +1,324 @@
+[
+  {
+    "serviceCode": "AWSXRay",
+    "usageType": "EUN1-XRay-TracesAccessed",
+    "operation": "XRay-Traces-Scanned",
+    "location": "eu-north-1",
+    "group": "XRay",
+    "quantity": {
+      "unit": "traces",
+      "amount": 10000.0
+    },
+    "cost": 0.005,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonCloudWatch",
+    "usageType": "EUN1-DataScanned-Bytes",
+    "operation": "StartQuery",
+    "location": "eu-north-1",
+    "group": "CloudWatch",
+    "quantity": {
+      "unit": "GB",
+      "amount": 5.0
+    },
+    "cost": 0.027,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonDynamoDB",
+    "usageType": "EUN1-ReadRequestUnits",
+    "operation": "PayPerRequestThroughput",
+    "location": "eu-north-1",
+    "group": "DynamoDB",
+    "quantity": {
+      "unit": "ReadRequestUnits",
+      "amount": 100000.0
+    },
+    "cost": 0.01345,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonECS",
+    "usageType": "EUN1-Fargate-GB-Hours",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "Fargate",
+    "quantity": {
+      "unit": "hours",
+      "amount": 730.0
+    },
+    "cost": 3.577,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AWSELB",
+    "usageType": "EUN1-LoadBalancerUsage",
+    "operation": "LoadBalancing:Application",
+    "location": "eu-north-1",
+    "group": "ALB",
+    "quantity": {
+      "unit": "Hrs",
+      "amount": 730.0
+    },
+    "cost": 17.4762,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonCloudWatch",
+    "usageType": "EUN1-TimedStorage-ByteHrs",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "CloudWatch",
+    "quantity": {
+      "unit": "GB-Mo",
+      "amount": 1.0
+    },
+    "cost": 0.028,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonECS",
+    "usageType": "EUN1-Fargate-vCPU-Hours:perCPU",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "Fargate",
+    "quantity": {
+      "unit": "hours",
+      "amount": 365.0
+    },
+    "cost": 16.2425,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonCloudWatch",
+    "usageType": "EUN1-CW:MetricMonitorUsage",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "CloudWatch",
+    "quantity": {
+      "unit": "Metrics",
+      "amount": 20.0
+    },
+    "cost": 6.0,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AWSLambda",
+    "usageType": "EUN1-Request",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "Lambda",
+    "quantity": {
+      "unit": "Request",
+      "amount": 100000.0
+    },
+    "cost": 0.02,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AWSLambda",
+    "usageType": "EUN1-Lambda-GB-Second",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "Lambda",
+    "quantity": {
+      "unit": "Second",
+      "amount": 1250.0
+    },
+    "cost": 0.020833375,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AWSXRay",
+    "usageType": "EUN1-XRay-TracesAccessed",
+    "operation": "XRay-Traces-Retrieved",
+    "location": "eu-north-1",
+    "group": "XRay",
+    "quantity": {
+      "unit": "traces",
+      "amount": 10000.0
+    },
+    "cost": 0.005,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AWSQueueService",
+    "usageType": "EUN1-Requests-Tier1",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "SQS",
+    "quantity": {
+      "unit": "Requests",
+      "amount": 500000.0
+    },
+    "cost": 0.2,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonDynamoDB",
+    "usageType": "EUN1-TimedStorage-ByteHrs",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "DynamoDB",
+    "quantity": {
+      "unit": "GB-Mo",
+      "amount": 1.0
+    },
+    "cost": 0.0,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonEC2",
+    "usageType": "EUN1-NatGateway-Bytes",
+    "operation": "NatGateway",
+    "location": "eu-north-1",
+    "group": "NAT",
+    "quantity": {
+      "unit": "GB",
+      "amount": 10.0
+    },
+    "cost": 0.46,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonSNS",
+    "usageType": "EUN1-Requests-Tier1",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "SNS",
+    "quantity": {
+      "unit": "Requests",
+      "amount": 100000.0
+    },
+    "cost": 0.0,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonDynamoDB",
+    "usageType": "EUN1-WriteRequestUnits",
+    "operation": "PayPerRequestThroughput",
+    "location": "eu-north-1",
+    "group": "DynamoDB",
+    "quantity": {
+      "unit": "WriteRequestUnits",
+      "amount": 100000.0
+    },
+    "cost": 0.067,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonCloudWatch",
+    "usageType": "EUN1-CW:AlarmMonitorUsage",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "CloudWatch",
+    "quantity": {
+      "unit": "Alarms",
+      "amount": 1.0
+    },
+    "cost": 0.1,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AWSXRay",
+    "usageType": "EUN1-XRay-TracesStored",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "XRay",
+    "quantity": {
+      "unit": "traces",
+      "amount": 100000.0
+    },
+    "cost": 0.5,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonECR",
+    "usageType": "EUN1-TimedStorage-ByteHrs",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "ECR",
+    "quantity": {
+      "unit": "GB-Mo",
+      "amount": 1.0
+    },
+    "cost": 0.1,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonEC2",
+    "usageType": "EUN1-NatGateway-Hours",
+    "operation": "NatGateway",
+    "location": "eu-north-1",
+    "group": "NAT",
+    "quantity": {
+      "unit": "Hrs",
+      "amount": 730.0
+    },
+    "cost": 33.58,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AWSELB",
+    "usageType": "EUN1-LCUUsage",
+    "operation": "LoadBalancing:Application",
+    "location": "eu-north-1",
+    "group": "ALB",
+    "quantity": {
+      "unit": "LCU-Hrs",
+      "amount": 29.2
+    },
+    "cost": 0.22192,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonCloudWatch",
+    "usageType": "EUN1-DataProcessing-Bytes",
+    "operation": "PutLogEvents",
+    "location": "eu-north-1",
+    "group": "CloudWatch",
+    "quantity": {
+      "unit": "GB",
+      "amount": 5.0
+    },
+    "cost": 2.7,
+    "currency": "USD",
+    "status": "VALID"
+  },
+  {
+    "serviceCode": "AmazonVPC",
+    "usageType": "EUN1-PublicIPv4:InUseAddress",
+    "operation": "",
+    "location": "eu-north-1",
+    "group": "IPv4",
+    "quantity": {
+      "unit": "Hrs",
+      "amount": 2190.0
+    },
+    "cost": 10.95,
+    "currency": "USD",
+    "status": "VALID"
+  }
+]
