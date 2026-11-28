@@ -17,9 +17,18 @@ task = ecs.describe_task_definition(
 )["taskDefinition"]
 
 sha = os.environ["GITHUB_SHA"]
-images = [c["image"] for c in task["containerDefinitions"]]
-if not images or not all(image.endswith(":" + sha) for image in images):
-    raise SystemExit(f"Wrong deployed image: {images}")
+containers = {
+    c["name"]: c["image"]
+    for c in task["containerDefinitions"]
+}
+images = list(containers.values())
+
+api_image = containers.get("api", "")
+if not api_image.endswith(":" + sha):
+    raise SystemExit(f"Wrong API image: {api_image}")
+
+if not containers.get("xray-daemon"):
+    raise SystemExit("X-Ray daemon container missing")
 if service["runningCount"] != 2 or service["pendingCount"] != 0:
     raise SystemExit("Expected two running tasks and zero pending tasks")
 
@@ -28,5 +37,6 @@ print(json.dumps({
     "taskDefinitionArn": task["taskDefinitionArn"],
     "revision": task["revision"],
     "images": images,
+    "containers": containers,
     "running": service["runningCount"],
 }, indent=2))
