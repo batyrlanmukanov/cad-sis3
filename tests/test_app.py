@@ -23,6 +23,7 @@ class AppTests(unittest.TestCase):
         self.sns.reset_mock()
         self.db.reset_mock()
         self.handler = object.__new__(self.app.Handler)
+        self.handler.correlation_id = "test-correlation-123"
         self.handler.reply = MagicMock()
 
     def post(self, payload):
@@ -45,7 +46,11 @@ class AppTests(unittest.TestCase):
         self.assertEqual(self.handler.reply.call_args.args[0], 202)
         event = json.loads(self.sns.publish.call_args.kwargs["Message"])
         self.assertEqual(
-            event, {"type": "OrderCreated", "orderId": "order-123"}
+            event, {
+                "type": "OrderCreated",
+                "orderId": "order-123",
+                "correlationId": "test-correlation-123"
+            }
         )
 
     def test_invalid_orders(self):

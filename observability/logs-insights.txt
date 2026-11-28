@@ -1,0 +1,8 @@
+fields @timestamp, Route, Latency, status, correlationId
+| filter ispresent(Latency)
+| stats count(*) as requests,
+        pct(Latency, 50) as p50,
+        pct(Latency, 95) as p95,
+        pct(Latency, 99) as p99
+  by Route
+| sort p95 desc
